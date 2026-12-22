@@ -48,7 +48,21 @@ jobs:
 
       - name: Build plugins
         if: steps.plan.outputs.count != '0'
-        run: ./gradlew --no-daemon packageAllPlugins
+        # Plugin resolution (Kotlin/AGP markers) occasionally hits a transient
+        # network blip on runners; retry before failing the workflow.
+        run: |
+          for attempt in 1 2 3; do
+            if ./gradlew --no-daemon packageAllPlugins; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "Gradle failed after 3 attempts"
+              exit 1
+            fi
+            echo "Gradle attempt $attempt failed; retrying in 15 seconds..."
+            sleep 15
+          done
+          exit 1
         env:
           GITHUB_TOKEN: ${{ secrets.READ_PACKAGES_TOKEN }} # For Gradle to download the API dependency.
 
