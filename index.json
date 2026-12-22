@@ -3,6 +3,33 @@
   "name": "My Plugin Repository",
   "description": "Example plugin repository from the Valenced plugin template.",
   "plugins": {
+    "dev.kmmiio99o.toast.api.demo": {
+      "name": "Toast API Demo",
+      "description": "Configure and test toast appearance, icons, lifecycle, and interactions.",
+      "author": "kmmiio99o <879393496627306587> (https://github.com/sponsors/kmmiio99o \"Donations\") (https://kmmiio99o.dev \"Website\") (https://github.com/kmmiio99o \"GitHub\")",
+      "icon": "ChatIcon",
+      "channels": {
+        "latest": "1.0.1"
+      },
+      "versions": {
+        "1.0.1": {
+          "url": "https://fshinz.github.io/Wip-Test/pool/dev.kmmiio99o.toast.api.demo@1.0.1.zip",
+          "sha256": "69111869c151aa44a9a7e33f1f7980ce31c4882b376af118d4bdd21e798f4a79",
+          "size": 4608,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            },
+            "dev.zaveqo.toast.api": {
+              "version": ">=1 <2"
+            }
+          }
+        }
+      }
+    },
     "dev.zaveqo.toast.api": {
       "name": "Toast API",
       "description": "Provides API for custom toast notifications used by other plugins.",
